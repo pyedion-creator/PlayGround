@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#071116" />
+  <title>RUN//RIOT — Neon Sprint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="world" aria-label="3D endless runner game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <button class="brand" data-view="play" aria-label="Run Riot home"><span class="brand-mark">R<span>↗</span></span><span class="brand-name">RUN<span>//</span>RIOT</span></button>
+      <div class="top-actions">
+        <div class="wallet"><span class="coin-icon">◆</span><strong id="wallet-count">240</strong><button class="plus" aria-label="Get coins">+</button></div>
+        <button class="avatar" id="profile-button" aria-label="Profile">R</button>
+      </div>
+    </header>
+    <main>
+      <section class="view active" id="play-view">
+        <div class="hero-copy">
+          <div class="eyebrow"><i></i> SEASON 04 <span>•</span> NEON DISTRICT</div>
+          <h1>RUN<br><em>WILD.</em></h1>
+          <p>One more run. One more rival.<br>How far can you make it?</p>
+          <button class="primary-btn" id="play-button"><span>▶</span> PLAY NOW <b>↗</b></button>
+          <div class="quick-meta"><span class="live-dot"></span> <b>1,284</b> runners online <span class="meta-sep">/</span> <span>Daily challenge <b>02:41:18</b></span></div>
+        </div>
+        <div class="mode-dock">
+          <div class="dock-heading"><span>CHOOSE YOUR RUN</span><span class="muted">01 / 04</span></div>
+          <div class="mode-list">
+            <button class="mode-card selected" data-mode="solo"><span class="mode-icon">↗</span><span><b>Solo sprint</b><small>Run for your best</small></span><span class="check">✓</span></button>
+            <button class="mode-card" data-mode="squad"><span class="mode-icon violet">✳</span><span><b>Squad run</b><small>Team up · 2–4 players</small></span><span class="check">✓</span></button>
+            <button class="mode-card" data-mode="rivals"><span class="mode-icon coral">⚡</span><span><b>Rival race</b><small>Outrun 3 challengers</small></span><span class="check">✓</span></button>
+          </div>
+          <div class="team-size" id="team-size"><span>SQUAD SIZE</span><button data-size="2" class="size-choice">2</button><button data-size="3" class="size-choice">3</button><button data-size="4" class="size-choice selected">4</button><small>RUN WITH BOT CREW</small></div>
+          <button class="text-link" id="how-button">HOW TO PLAY <span>↗</span></button>
+        </div>
+        <div class="hero-tag"><span>01</span><i></i> KEEP MOVING</div>
+      </section>
+
+      <section class="view" id="skins-view">
+        <div class="panel-page">
+          <div class="section-kicker">YOUR LOOK. YOUR LEGEND.</div><h2>RUN IN<br><em>COLOR.</em></h2>
+          <p class="panel-intro">Make every sprint yours. Unlock new looks with the credits you earn on the track.</p>
+          <div class="skin-grid" id="skin-grid"></div>
+          <button class="primary-btn compact" id="equip-button">EQUIP SKIN <b>↗</b></button>
+        </div>
+      </section>
+      <section class="view" id="skills-view">
+        <div class="panel-page skills-page">
+          <div class="section-kicker">GET FASTER. GO FURTHER.</div><h2>SKILL<br><em>TREE.</em></h2>
+          <p class="panel-intro">Spend sparks to tune your runner. Upgrades stick around between runs.</p>
+          <div class="skill-list" id="skill-list"></div>
+          <div class="skill-footer"><span><b id="spark-count">3</b> SPARKS AVAILABLE</span><span>LEVEL <b id="runner-level">01</b></span></div>
+        </div>
+      </section>
+      <section class="view" id="profile-view">
+        <div class="panel-page profile-page"><div class="section-kicker">THE RUNNER FILE</div><h2>YOUR<br><em>STATS.</em></h2>
+          <div class="profile-card"><div class="profile-big">R</div><div><small>RUNNER ID</small><h3>RiotRookie<span>#044</span></h3><div class="rank-pill">✦ STREET RUNNER</div></div></div>
+          <div class="stat-grid"><div><small>BEST DISTANCE</small><b id="best-stat">0 <i>m</i></b></div><div><small>TOTAL RUNS</small><b id="runs-stat">0</b></div><div><small>COINS EARNED</small><b id="earned-stat">0</b></div><div><small>RIVALS BEATEN</small><b id="rivals-stat">0</b></div></div>
+          <button class="ghost-btn" id="reset-button">RESET RUN DATA</button>
+        </div>
+      </section>
+
+      <div class="game-hud" id="game-hud" aria-live="polite">
+        <button class="hud-pause" id="pause-button">Ⅱ</button><div class="hud-mode" id="hud-mode">SOLO SPRINT <span>•</span> NEON DISTRICT</div>
+        <div class="run-stats"><div><small>DISTANCE</small><b id="distance">0<span>m</span></b></div><div><small>COINS</small><b id="run-coins">0</b></div><div class="rank-stat"><small>POSITION</small><b id="position">1<span>/1</span></b></div></div>
+        <div class="race-strip" id="race-strip"></div>
+        <div class="lane-hint">← → <span>SWITCH</span><i></i> SPACE <span>JUMP</span><i></i> ↓ <span>SLIDE</span></div>
+      </div>
+      <div class="countdown" id="countdown"><span>3</span></div>
+      <div class="result-modal" id="result-modal">
+        <div class="result-card"><div class="result-kicker" id="result-kicker">RUN COMPLETE</div><h2 id="result-title">NICE<br><em>RUN.</em></h2><p id="result-subtitle">Every step gets you closer.</p>
+          <div class="result-stats"><div><small>DISTANCE</small><b id="result-distance">0m</b></div><div><small>COINS</small><b id="result-coins">+0</b></div><div><small>BEST</small><b id="result-best">0m</b></div></div>
+          <button class="primary-btn" id="retry-button">RUN IT BACK <b>↗</b></button><button class="text-link result-home" id="home-button">BACK TO LOBBY <span>↗</span></button>
+        </div>
+      </div>
+      <div class="toast" id="toast"></div>
+      <div class="touch-controls"><button data-touch="left">←</button><button data-touch="jump">↑</button><button data-touch="slide">↓</button><button data-touch="right">→</button></div>
+    </main>
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="play"><span>◈</span>PLAY</button>
+      <button class="nav-item" data-view="skins"><span>◉</span>SKINS</button>
+      <button class="nav-item" data-view="skills"><span>✳</span>SKILLS <i class="nav-badge"></i></button>
+      <button class="nav-item" data-view="profile"><span>▤</span>PROFILE</button>
+    </nav>
+    <div class="modal-backdrop" id="info-modal"><div class="info-card"><button class="close-modal" id="close-info">×</button><div class="section-kicker">THE BASICS</div><h2>DON'T<br><em>STOP.</em></h2><p>Switch lanes to dodge barriers. Jump over low blocks. Slide under overhead gates. Grab the glowing credits and keep your streak alive.</p><div class="controls-legend"><span>← →</span> Change lanes <span>SPACE / ↑</span> Jump <span>↓</span> Slide</div><button class="primary-btn compact" id="got-it">GOT IT <b>↗</b></button></div></div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
